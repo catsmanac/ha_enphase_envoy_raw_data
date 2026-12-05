@@ -18,7 +18,7 @@ import logging
 from typing import TYPE_CHECKING, Any, Never
 
 import orjson
-import voluptuous as vol
+import probatio
 from aiohttp import ClientError, ClientResponse
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import (
@@ -165,11 +165,11 @@ async def setup_hass_services(hass: HomeAssistant) -> ServiceResponse:
         DOMAIN,
         "read_data",
         read_data_service,
-        schema=vol.Schema(
+        schema=probatio.Schema(
             {
-                vol.Required(ATTR_CONFIG_ENTRY_ID): str,
-                vol.Required(ATTR_ENDPOINT): str,
-                vol.Optional(ATTR_FROM_CACHE): bool,
+                probatio.Required(ATTR_CONFIG_ENTRY_ID): str,
+                probatio.Required(ATTR_ENDPOINT): str,
+                probatio.Optional(ATTR_FROM_CACHE): bool,
             }
         ),
         supports_response=SupportsResponse.OPTIONAL,
@@ -220,14 +220,14 @@ async def setup_hass_services(hass: HomeAssistant) -> ServiceResponse:
         DOMAIN,
         "send_data",
         send_data_service,
-        schema=vol.Schema(
+        schema=probatio.Schema(
             {
-                vol.Required(ATTR_CONFIG_ENTRY_ID): str,
-                vol.Required(ATTR_ENDPOINT): str,
-                vol.Required(ATTR_DATA): vol.Any(str, object),
-                vol.Required(ATTR_METHOD): vol.In(["PUT", "POST", "DELETE"]),
-                vol.Required(ATTR_RISK_ACKNOWLEDGED): bool,
-                vol.Required(ATTR_VALIDATE_MODE): bool,
+                probatio.Required(ATTR_CONFIG_ENTRY_ID): str,
+                probatio.Required(ATTR_ENDPOINT): str,
+                probatio.Required(ATTR_DATA): probatio.Any(str, object),
+                probatio.Required(ATTR_METHOD): probatio.In(["PUT", "POST", "DELETE"]),
+                probatio.Required(ATTR_RISK_ACKNOWLEDGED): bool,
+                probatio.Required(ATTR_VALIDATE_MODE): bool,
             }
         ),
         supports_response=SupportsResponse.OPTIONAL,
