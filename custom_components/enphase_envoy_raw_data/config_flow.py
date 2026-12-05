@@ -16,7 +16,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 import jwt
-import voluptuous as vol
+import probatio
 from homeassistant.config_entries import (
     SOURCE_REAUTH,
     ConfigEntry,
@@ -131,29 +131,31 @@ class EnphaseExtConfigFlow(ConfigFlow, domain=DOMAIN):
         self.manual_token: bool = False
 
     @callback
-    def _async_generate_schema(self) -> vol.Schema:
+    def _async_generate_schema(self) -> probatio.Schema:
         """Generate schema."""
         schema: VolDictType = {}
 
         if self.source != SOURCE_REAUTH:
-            schema[vol.Required(CONF_HOST)] = str
+            schema[probatio.Required(CONF_HOST)] = str
 
         default_username = ""
 
         if self.manual_token:
             # in manual token entry mode show token input field
-            schema[vol.Optional(CONF_TOKEN, default="")] = str
+            schema[probatio.Optional(CONF_TOKEN, default="")] = str
         else:
             # in automatic token mode show username and password inputs
             schema[
-                vol.Optional(CONF_USERNAME, default=self.username or default_username)
+                probatio.Optional(
+                    CONF_USERNAME, default=self.username or default_username
+                )
             ] = str
-            schema[vol.Optional(CONF_PASSWORD, default="")] = str
+            schema[probatio.Optional(CONF_PASSWORD, default="")] = str
 
         # option to switch between automatic and manual token entry modes
-        schema[vol.Optional(CONF_MANUAL_TOKEN, default=self.manual_token)] = bool
+        schema[probatio.Optional(CONF_MANUAL_TOKEN, default=self.manual_token)] = bool
 
-        return vol.Schema(schema)
+        return probatio.Schema(schema)
 
     def _async_envoy_name(self) -> str:
         """Return the name of the envoy."""
