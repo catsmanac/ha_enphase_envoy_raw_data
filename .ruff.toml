@@ -22,6 +22,8 @@ ignore = [
     "ARG001", # unused-function-argument
     "PLR0913", # too-many-arguments
     "TC002", # move third-party import into type-checking block
+    "CPY001", # missing-copyright-notice
+    "PLR0917", #Too many positional arguments
 ]
 
 [lint.flake8-pytest-style]
