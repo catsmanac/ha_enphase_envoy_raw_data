@@ -15,7 +15,7 @@ This integration does not replace the core integration. It can be used next to i
 from __future__ import annotations
 
 import contextlib
-import datetime
+import datetime as dt
 import logging
 from datetime import timedelta
 from typing import Any
@@ -94,7 +94,7 @@ class EnphaseRawDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return self.token_lifetime > STALE_TOKEN_THRESHOLD
 
     @callback
-    def _async_refresh_token_if_needed(self, now: datetime.datetime) -> None:  # noqa: ARG002
+    def _async_refresh_token_if_needed(self, now: dt.datetime) -> None:  # noqa: ARG002
         """Proactively refresh token if its stale in case cloud services goes down."""
         assert isinstance(self.envoy.auth, EnvoyTokenAuth)
         fresh = self._track_token_lifetime()
@@ -146,7 +146,7 @@ class EnphaseRawDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._async_update_saved_token()
 
     @callback
-    def _async_refresh_firmware(self, now: datetime.datetime) -> None:  # noqa: ARG002
+    def _async_refresh_firmware(self, now: dt.datetime) -> None:  # noqa: ARG002
         """Proactively check for firmware changes in Envoy."""
         self.hass.async_create_background_task(
             self._async_try_refresh_firmware(), "{name} firmware refresh"
